@@ -1,4 +1,5 @@
 import React, { useState, useCallback, useRef } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import EnvelopeScene from './scenes/EnvelopeScene/EnvelopeScene';
 import FireworksScene from './scenes/FireworksScene/FireworksScene';
 import GalleryScene from './scenes/GalleryScene/GalleryScene';
@@ -88,6 +89,7 @@ export default function App() {
 
   return (
     <div className="app-stage">
+      <Analytics />
       {revisitMode && currentScene !== 'hub' && (
         <button className="back-to-hub-btn" onClick={handleBackToHub}>
           ← Back to Moments
