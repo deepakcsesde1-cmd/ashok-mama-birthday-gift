@@ -204,19 +204,19 @@
 
 @media (max-width: 480px) {
   .sc3-word-happy {
-    font-size: clamp(1.8rem, 6vw, 2.8rem);
+    font-size: clamp(2.6rem, 8.5vw, 3.6rem);
   }
 
   .sc3-word-bday {
-    font-size: clamp(2.2rem, 7.5vw, 3.4rem);
+    font-size: clamp(3.1rem, 10vw, 4.4rem);
   }
 
   .sc3-word-ashok {
-    font-size: clamp(1.7rem, 6.2vw, 2.6rem);
+    font-size: clamp(2.3rem, 8.5vw, 3.4rem);
   }
 
   .sc3-word-tamil {
-    font-size: clamp(1.25rem, 5.2vw, 2.1rem);
+    font-size: clamp(2.1rem, 7.8vw, 3.1rem);
   }
 
   .sc3-next-btn {

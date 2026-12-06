@@ -320,8 +320,16 @@
 }
 
 @media (max-width: 768px) {
+  .s2-polaroid {
+    width: 210px;
+  }
+
+  .s2-polaroid.is-landscape {
+    width: 260px;
+  }
+
   .s2-photo-system.is-active .s2-polaroid {
-    transform: translate(-50%, -50%) scale(1.5) !important;
+    transform: translate(-50%, -50%) scale(1.65) !important;
   }
 
   .s2-scroll-helper {
@@ -336,7 +344,15 @@
 }
 
 @media (max-width: 480px) {
+  .s2-polaroid {
+    width: 200px;
+  }
+
+  .s2-polaroid.is-landscape {
+    width: 245px;
+  }
+
   .s2-photo-system.is-active .s2-polaroid {
-    transform: translate(-50%, -50%) scale(1.2) !important;
+    transform: translate(-50%, -50%) scale(1.45) !important;
   }
 }
