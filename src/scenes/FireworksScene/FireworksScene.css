@@ -1,0 +1,230 @@
+/* ══════════════════════════════════════════
+   Scene 2 — Fireworks & Word-by-Word Reveal
+   ══════════════════════════════════════════ */
+
+.sc3-wrapper {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  background: #000000;
+  opacity: 0;
+  animation: sc3In 1.5s ease forwards;
+  transition: opacity 1.2s ease;
+}
+
+.sc3-exit {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes sc3In {
+  to {
+    opacity: 1;
+  }
+}
+
+.sc3-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  background: #000000;
+}
+
+.sc3-balloons-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.sc3-floating-balloon {
+  position: absolute;
+  bottom: -400px;
+  width: 280px;
+  max-width: 34vw;
+  height: auto;
+  opacity: 0;
+  animation: sc3FloatUpBalloon linear infinite;
+  filter: hue-rotate(var(--hue, 0deg)) saturate(1.35) brightness(1.05) drop-shadow(0 10px 15px rgba(0, 0, 0, 0.5));
+}
+
+.sc3-svg-balloon {
+  width: 170px;
+}
+
+@keyframes sc3FloatUpBalloon {
+  0% {
+    transform: translateY(0) scale(var(--scale, 1)) rotate(calc(-10deg + var(--rotation, 0deg)));
+    opacity: 0;
+  }
+
+  5% {
+    opacity: 0.7;
+  }
+
+  90% {
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: translateY(-120vh) scale(var(--scale, 1)) rotate(calc(10deg + var(--rotation, 0deg)));
+    opacity: 0;
+  }
+}
+
+/* ═══════════════════════════════════
+   TEXT LAYER (Clean, reduced size, no neon glow)
+   ═══════════════════════════════════ */
+.sc3-text-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+}
+
+.sc3-text-layer h1 {
+  margin: 0;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 1.4s ease, transform 1.4s ease;
+  font-family: var(--font-serif, 'Cormorant Garamond', serif);
+  font-style: italic;
+  font-weight: 400;
+  text-align: center;
+}
+
+.sc3-text-layer h1.vis {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sc3-word-happy {
+  font-size: clamp(2.2rem, 5.5vw, 4rem);
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+.sc3-word-bday {
+  font-size: clamp(2.8rem, 7vw, 5.2rem);
+  color: #d4a853;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+}
+
+.sc3-name-slot {
+  position: relative;
+  height: clamp(3.8rem, 9vw, 6rem);
+  margin-top: 0.3rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.sc3-word-ashok {
+  position: absolute;
+  white-space: nowrap !important;
+  font-size: clamp(2.1rem, 5.8vw, 4.4rem);
+  max-width: 96vw;
+  color: #a7f3d0;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+  transition: opacity 1.8s ease, transform 1.8s ease;
+}
+
+.sc3-word-ashok.fade-out {
+  opacity: 0 !important;
+  transform: scale(0.96);
+}
+
+.sc3-word-tamil {
+  position: absolute;
+  white-space: nowrap !important;
+  font-size: clamp(2rem, 5.2vw, 3.8rem);
+  max-width: 94vw;
+  color: #d1fae5;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+  animation: tamilBreath 4.5s infinite ease-in-out 1.5s;
+}
+
+@keyframes tamilBreath {
+
+  0%,
+  100% {
+    transform: scale(1) translateY(0);
+  }
+
+  50% {
+    transform: scale(1.02) translateY(-3px);
+  }
+}
+
+/* ═══════════════════════════════════
+   SMALL NEXT BUTTON AT END
+   ═══════════════════════════════════ */
+.sc3-next-btn {
+  position: fixed;
+  bottom: 2.2rem;
+  right: 2.4rem;
+  z-index: 20;
+  background: rgba(15, 35, 24, 0.75);
+  border: 1px solid rgba(167, 243, 208, 0.4);
+  color: #ecfdf5;
+  padding: 0.55rem 1.35rem;
+  border-radius: 999px;
+  font-family: var(--font-primary, 'DM Sans', sans-serif);
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.9s ease, transform 0.9s ease, background 0.3s ease;
+  backdrop-filter: blur(8px);
+}
+
+.sc3-next-btn.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: all;
+}
+
+.sc3-next-btn:hover {
+  background: rgba(27, 67, 50, 0.9);
+  border-color: #a7f3d0;
+  color: #ffffff;
+}
+
+@media (max-width: 480px) {
+  .sc3-word-happy {
+    font-size: clamp(1.8rem, 6vw, 2.8rem);
+  }
+
+  .sc3-word-bday {
+    font-size: clamp(2.2rem, 7.5vw, 3.4rem);
+  }
+
+  .sc3-word-ashok {
+    font-size: clamp(1.7rem, 6.2vw, 2.6rem);
+  }
+
+  .sc3-word-tamil {
+    font-size: clamp(1.25rem, 5.2vw, 2.1rem);
+  }
+
+  .sc3-next-btn {
+    right: 50%;
+    transform: translate(50%, 10px);
+  }
+
+  .sc3-next-btn.show {
+    transform: translate(50%, 0);
+  }
+}
